@@ -7,7 +7,7 @@ const productRoutes=require('./routes/productRoutes');
 
 
 const app= express();
-const PORT=4000;
+const PORT=process.env.PORT || 4000;
 dotEnv.config();
 mongoose.connect(process.env.MONGO_URI)
        .then(() =>console.log("mongodb connected success") )
@@ -20,11 +20,12 @@ app.use('/vendor',vendorRoutes);
 app.use('/firm',firmRoutes); 
 app.use('/product',productRoutes);
 
-app.use('/home',(req,res)=>{
+app.use('/',(req,res)=>{
     res.send("<h1>Welcome to swiggy clone</h1>");
 })
 
 app.listen(PORT,()=>{
     console.log(`Server is running on port ${PORT}`);
 });
+//https://backend-nodejs-swiggyclone-3.onrender.com/
 
