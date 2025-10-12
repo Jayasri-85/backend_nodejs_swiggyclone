@@ -4,11 +4,13 @@ const mongoose=require('mongoose');
 const vendorRoutes=require('./routes/vendorRoutes');
 const firmRoutes=require('./routes/firmRoutes');
 const productRoutes=require('./routes/productRoutes');
+const cors=require('cors');
 
 
 const app= express();
 const PORT=process.env.PORT || 4000;
 dotEnv.config();
+app.use(cors());
 mongoose.connect(process.env.MONGO_URI)
        .then(() =>console.log("mongodb connected success") )
        .catch((error)=>console.log(error))

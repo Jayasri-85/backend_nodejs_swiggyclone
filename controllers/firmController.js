@@ -1,6 +1,7 @@
 const Firm=require('../models/firm');
 const Vendor=require('../models/vendor');
 const multer=require('multer');
+const path=require('path');
 const verifyToken=require('../middlewares/verifyToken');
 const storage = multer.diskStorage({
   
