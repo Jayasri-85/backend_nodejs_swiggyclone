@@ -37,7 +37,8 @@ const vendorLogin=async(req,res)=>{
         }
 
         const token=jwt.sign({vendorId:vendor._id},secretkey,{expiresIn:'1h'});
-        res.status(200).json({message:"Vendor logged in successfully",token});
+        const vendorId=vendor._id;
+        res.status(200).json({message:"Vendor logged in successfully",token,vendorId});
 
 
     }catch(error){
@@ -62,7 +63,10 @@ const getVendorById=async(req,res)=>{
         if(!vendor){
             return res.status(404).json({message:"Vendor not found"});
         }
-        res.status(200).json({vendor});
+        const vendorfirmId=vendor.firm[0]._id;
+        res.status(200).json({vendorfirmId,vendor});
+        console.log("vendor",vendor);
+        console.log("vendorfirmId",vendorfirmId);
     }catch(error){
         console.log(error);
         res.status(500).json({message:"Server error"});

@@ -42,6 +42,9 @@ const addFirm=async(req,res)=>{
     if(existingFirm){
         return res.status(400).json({message:"Firm already exists"});
     }
+    if(vendor.firm.length>=1){
+        return res.status(400).json({message:"Vendor can add only one firm"});
+    }
     const newFirm=new Firm({
         firmname,
         area,
@@ -52,9 +55,10 @@ const addFirm=async(req,res)=>{
         vendor:vendor._id
     });
     await newFirm.save();
+    const firmId=newFirm._id;
     vendor.firm.push(newFirm._id);
     await vendor.save();
-    res.status(201).json({message:"Firm added successfully",firm:newFirm});
+    res.status(201).json({message:"Firm added successfully",firm:newFirm,firmId});
     }catch(error){
         console.log(error);
         res.status(500).json({message:"Server error"});
